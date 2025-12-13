@@ -31,14 +31,6 @@ class Projects extends React.Component {
         open: "https://talltales.herokuapp.com/",
         image: "/assets/dashBoard.png"
       },
-      "Basic Student Management System": {
-        title: "Basic Student Management System",
-        desc:
-          "Developed a console-based management system in C++ that allows users to perform basic operations such as adding, updating, deleting, and viewing records.",
-        techStack: "C++",
-        link: "https://github.com/MoohammedAli/Student-Management-System",
-        image: "/assets/studentSystem.png"
-      },
     };
     // const projects = {
     //   "TDSB Homework Management Interface": {
