@@ -4,19 +4,6 @@ import "../styles/Experience.css";
 import FadeInSection from "./FadeInSection";
 
 class Experience extends React.Component {
-  constructor() {
-    super();
-    this.state = {
-      expanded: true,
-      activeKey: "1"
-    };
-    this.handleSelect = this.handleSelect.bind(this);
-  }
-  handleSelect(eventKey) {
-    this.setState({
-      activeKey: eventKey
-    });
-  }
   render() {
     return (
       <div id="experience">

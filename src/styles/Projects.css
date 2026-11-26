@@ -7,6 +7,9 @@ min-height: 50vh;
 
 .projects-grid {
   display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
   grid-template-columns: repeat(3, minmax(300px, 1fr));
   grid-gap: 10px;
 }
@@ -77,6 +80,10 @@ min-height: 50vh;
   font-size: 16px;
 }
 
+.projects-mobile {
+  display: none;
+}
+
 /* Spotlight carousel */
 .carousel.slide {
   max-width: 1000px;
@@ -140,5 +147,8 @@ min-height: 50vh;
   }
   .carousel {
     display: none;
+  }
+  .projects-mobile {
+    display: grid;
   }
 }

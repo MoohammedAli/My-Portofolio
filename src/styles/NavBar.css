@@ -22,7 +22,7 @@
         display: none;
     }
   
-    .navbar-light .navbar-nav.me-auto .nav-link {
+    .navbar-light .navbar-nav.mr-auto .nav-link {
         display: none;
       }
   }

@@ -7,70 +7,68 @@ import Typography from "@material-ui/core/Typography";
 import Box from "@material-ui/core/Box";
 import FadeInSection from "./FadeInSection";
 
-const isHorizontal = window.innerWidth < 600;
+const MOBILE_BREAKPOINT = 600;
+
+// Re-evaluated on resize/rotation instead of once at page load.
+function useIsHorizontal() {
+  const [isHorizontal, setIsHorizontal] = React.useState(
+    () => window.innerWidth < MOBILE_BREAKPOINT
+  );
+  React.useEffect(() => {
+    const onResize = () =>
+      setIsHorizontal(window.innerWidth < MOBILE_BREAKPOINT);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  return isHorizontal;
+}
 
 function TabPanel(props) {
-  const { children, value, index, ...other } = props;
+  const { children, value, index, isHorizontal, ...other } = props;
 
-  if (isHorizontal) {
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`full-width-tabpanel-${index}`}
-        aria-labelledby={`full-width-tab-${index}`}
-        {...other}
-      >
-        {value === index && (
-          <Box p={3}>
-            <Typography>{children}</Typography>
-          </Box>
-        )}
-      </div>
-    );
-  } else {
-    return (
-      <div
-        role="tabpanel"
-        hidden={value !== index}
-        id={`vertical-tabpanel`}
-        {...other}
-      >
-        {value === index && (
-          <Box p={3}>
-            <Typography>{children}</Typography>
-          </Box>
-        )}
-      </div>
-    );
-  }
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={isHorizontal ? `full-width-tabpanel-${index}` : "vertical-tabpanel"}
+      aria-labelledby={
+        isHorizontal ? `full-width-tab-${index}` : `vertical-tab-${index}`
+      }
+      {...other}
+    >
+      {value === index && (
+        <Box p={3}>
+          <Typography component="div">{children}</Typography>
+        </Box>
+      )}
+    </div>
+  );
 }
 
 TabPanel.propTypes = {
   children: PropTypes.node,
   index: PropTypes.any.isRequired,
-  value: PropTypes.any.isRequired
+  value: PropTypes.any.isRequired,
+  isHorizontal: PropTypes.bool
 };
 
-function a11yProps(index) {
+function a11yProps(index, isHorizontal) {
   if (isHorizontal) {
     return {
       id: `full-width-tab-${index}`,
       "aria-controls": `full-width-tabpanel-${index}`
     };
-  } else {
-    return {
-      id: `vertical-tab-${index}`
-    };
   }
+  return {
+    id: `vertical-tab-${index}`
+  };
 }
 
 const useStyles = makeStyles(theme => ({
   root: {
     flexGrow: 1,
-    backgroundColor: "theme.palette.background.paper",
     display: "flex",
-    height: 300
+    minHeight: 300
   },
   tabs: {
     borderRight: `1px solid ${theme.palette.divider}`
@@ -79,11 +77,13 @@ const useStyles = makeStyles(theme => ({
 
 const JobList = () => {
   const classes = useStyles();
+  const isHorizontal = useIsHorizontal();
   const [value, setValue] = React.useState(0);
 
   const experienceItems = {
     Freelance: {
       jobTitle: "Freelance Software Developer",
+      hideCompany: true,
       duration: "JUL 2024 - PRESENT",
       desc: [
         "Developed and delivered a wide range of projects including dashboards, e-commerce platforms, and portfolio websites.",
@@ -101,7 +101,7 @@ const JobList = () => {
       ]
     },
     "University of Tanta": {
-      jobTitle: "Software Developer and requierment engineer @",
+      jobTitle: "Software Developer and Requirements Engineer @",
       duration: "SEPT 2023 - DEC 2023",
       desc: [
         "Authored a comprehensive software documentation for a Pharmacy Management System, covering requirements analysis, system design, architecture diagrams, use cases, and database schema.",
@@ -141,26 +141,30 @@ const JobList = () => {
         className={classes.tabs}
       >
         {Object.keys(experienceItems).map((key, i) => (
-          <Tab label={isHorizontal ? `0${i}.` : key} {...a11yProps(i)} />
+          <Tab
+            key={key}
+            label={isHorizontal ? `0${i + 1}.` : key}
+            {...a11yProps(i, isHorizontal)}
+          />
         ))}
       </Tabs>
       {Object.keys(experienceItems).map((key, i) => (
-        <TabPanel value={value} index={i}>
+        <TabPanel key={key} value={value} index={i} isHorizontal={isHorizontal}>
           <span className="joblist-job-title">
             {experienceItems[key]["jobTitle"] + " "}
           </span>
-          <span className="joblist-job-company">{key}</span>
+          {!experienceItems[key].hideCompany && (
+            <span className="joblist-job-company">{key}</span>
+          )}
           <div className="joblist-duration">
             {experienceItems[key]["duration"]}
           </div>
           <ul className="job-description">
-            {experienceItems[key]["desc"].map(function (descItem, i) {
-              return (
-                <FadeInSection delay={`${i + 1}00ms`}>
-                  <li key={i}>{descItem}</li>
-                </FadeInSection>
-              );
-            })}
+            {experienceItems[key]["desc"].map((descItem, i) => (
+              <li key={i}>
+                <FadeInSection delay={`${i + 1}00ms`}>{descItem}</FadeInSection>
+              </li>
+            ))}
           </ul>
         </TabPanel>
       ))}

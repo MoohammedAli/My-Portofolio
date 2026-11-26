@@ -58,7 +58,8 @@
   color: var(--green-bright) !important;
 }
 
-ul {
+.job-description,
+.tech-stack {
   list-style: none;
   margin-left: -40px;
 }

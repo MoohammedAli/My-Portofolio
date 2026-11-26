@@ -2,8 +2,13 @@ import React from "react";
 import { render } from "@testing-library/react";
 import App from "./App";
 
-test("renders learn react link", () => {
+// p5 needs a real canvas, which jsdom doesn't provide.
+jest.mock("react-p5-wrapper", () => ({ ReactP5Wrapper: () => null }));
+
+test("renders the main sections", () => {
   const { getByText } = render(<App />);
-  const linkElement = getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  expect(getByText("Mohammed Ali")).toBeInTheDocument();
+  expect(getByText("/ about me")).toBeInTheDocument();
+  expect(getByText("/ experience")).toBeInTheDocument();
+  expect(getByText("/ pet projects")).toBeInTheDocument();
 });
