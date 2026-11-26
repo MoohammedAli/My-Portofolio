@@ -93,9 +93,9 @@ const JobList = () => {
     },
     DEPI: {
       jobTitle: "MERN Stack Developer Intern @",
-      duration: "JUN 2025 - PRESENT",
+      duration: "JUN 2025 - DEC 2025",
       desc: [
-        "Contributing to real-world web applications using MongoDB, Express.js, React.js, and Node.js, with a focus on building scalable and user-friendly solutions.",
+        "Contributed to real-world web applications using MongoDB, Express.js, React.js, and Node.js, with a focus on building scalable and user-friendly solutions.",
         "Collaborated with teams to deliver full-stack solutions, integrating front-end interfaces with back-end APIs.",
         "Improved project efficiency by writing clean, maintainable code and following Agile development practices."
       ]
